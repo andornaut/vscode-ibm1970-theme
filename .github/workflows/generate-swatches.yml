@@ -33,6 +33,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+
       - name: Generate swatches
         uses: andornaut/color-swatches-action@v1
         with:
