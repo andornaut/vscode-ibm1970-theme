@@ -1,5 +1,7 @@
 # IBM1970 theme for Visual Studio Code
 
+[![VS Code Marketplace](https://img.shields.io/badge/VS_Code-Marketplace-007ACC)](https://marketplace.visualstudio.com/items?itemName=Andornaut.ibm1970)
+[![Test](https://github.com/andornaut/vscode-ibm1970-theme/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/vscode-ibm1970-theme/actions/workflows/test.yml)
 [![Release](https://github.com/andornaut/vscode-ibm1970-theme/actions/workflows/release.yml/badge.svg)](https://github.com/andornaut/vscode-ibm1970-theme/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
