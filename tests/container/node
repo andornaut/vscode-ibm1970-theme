@@ -3,10 +3,11 @@ set -eu
 action=${1:-check}
 git config --global url.https://github.com/.insteadOf ssh://git@github.com/
 git config --global --add url.https://github.com/.insteadOf git@github.com:
-HUSKY=0 npm ci --maxsockets=1 --no-audit --no-fund >&2
+export HUSKY=0
+npm ci --maxsockets=1 --no-audit --no-fund >&2
 lint() {
     for script in tests/container/stock tests/container/check-stock; do bash -n "$script"; done
-    for script in tests/container/node tests/container/markdown; do sh -n "$script"; done
+    sh -n tests/container/node
     npm run lint
     node --input-type=module -e '
         import { readdirSync, readFileSync } from "node:fs";
@@ -14,6 +15,7 @@ lint() {
             if (file.endsWith(".json")) JSON.parse(readFileSync("themes/" + file, "utf8"));
         }
     '
+    npm run lint:markdown
 }
 test_suite() {
     printf '%s\n' 'No test suite is declared.' >&2
